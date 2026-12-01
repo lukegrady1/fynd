@@ -364,6 +364,68 @@ returns. Subscription mode is right here because "7 days free" is
 true; it stays wrong for the paid-first-period plans. Never route
 `review-trial` into `createCheckoutSession`.
 
+### Trade website mockups — /mockup/<slug> (Dec 1, 2026)
+
+Built from `MOCKUP_BUILD.md`. One template (`MasterMockup`,
+`src/components/mockup/`) with three trade configs
+(`src/lib/mockup/trades/`: plumbing, hvac, electrical). One JSON record per
+lead in `data/mockups/<slug>.json`, written by
+`npx tsx scripts/build-mockups.ts` from `data/leads.csv`, which also writes
+`out/ghl-import.csv` (gitignored) for GHL's `mockup_url` field. Re-running
+keeps slugs stable by `place_id`.
+
+- **Google content is never stored** (Places terms: `place_id` only). Photos,
+  rating, reviews and hours are fetched live in `src/lib/mockup/places.ts`
+  (4s timeout, 10-minute in-memory cache). Any failure renders from the
+  record; a lead never gets a 500. `CLOSED_PERMANENTLY` renders the
+  "preview has expired" 404.
+- This is the business's site, so it uses the trade's accent color, not
+  the Fynd palette. Fynd shows only in the banner and the footer line.
+- Never invent facts. Copy is generic per trade, and a section with no
+  data (gallery, reviews, hours, rating badge under 3 reviews) is hidden.
+- Stock photos (`public/mockup-stock/<trade>/1-6.webp`, from Pexels, free
+  license, Dec 1, 2026) fill in under 3 Google photos, **behind the hero and
+  About only**, rotated by slug. The gallery and Our Work are Google photos
+  or nothing: stock there would pass as the business's own work. The OG
+  image still uses the accent color when there is no Google photo.
+- `data/leads.csv` (the raw lead list) is gitignored; only `data/mockups/`
+  ships.
+- noindex via metadata and an `X-Robots-Tag` header (`next.config.ts`).
+  The JSON files and the OG font are read at runtime, so they are in
+  `outputFileTracingIncludes`; keep that when moving them.
+- Never linked from anywhere, like /watch. **No "claim this site" anywhere**
+  (Luke, Dec 1, 2026): the banner only says who built the preview, and the
+  quote form's submit just says nothing was sent. The mockups link nowhere
+  on Fynd; the pitch lives in the SMS (Luke plans to link a YouTube VSL).
+- **Multi-page since Dec 1, 2026**, after alveradigital.com/mockup/north-and-oak
+  (Luke). `[slug]/layout.tsx` renders `MockupShell` (nav `Header.tsx`, the
+  footer in that site's columns, the phone bar) around every page; `loadView`
+  (`src/lib/mockup/load.ts`) is `cache`d so layout, page and metadata share
+  one Google lookup. Home is `MasterMockup`; the inner pages (Our Work,
+  Services, `services/<service>`, About, Service Areas, Reviews, Contact) are
+  **title only** (`PageTitle`), on purpose ("doesn't need actual content on
+  those individual pages"). The quote form is in the home hero (a dark card
+  beside the H1, like North & Oak's); every quote button goes to its `#quote`.
+- **The business name is never cropped in the nav** (Luke, Dec 1, 2026).
+  Names run to 107 characters, so `Header.tsx` measures itself: the name
+  wraps to two lines and steps down a size; the phone pill becomes an icon
+  when room is short; and if the name and the full nav still don't fit, that
+  site keeps the menu button on desktop. Measure with `offsetWidth`, not
+  `scrollWidth` (that counts the closed dropdown panels).
+- **Long GBP names are trimmed for display** (`shortenBusinessName` in
+  `format.ts`, Luke, Dec 1, 2026): over 30 characters, cut at `|`, ` - `,
+  `: `, a mid-name LLC/Inc., " in {Place}", or a comma followed by a
+  lowercase sentence, then a trailing city/state/ZIP is dropped. 50 names
+  change; the import prints each one. Slugs and the GHL `company_name` keep
+  the full name.
+  Our Work and Reviews leave the nav and 404 when there are no photos or no
+  reviews. Subpages set `og:image` themselves: their `openGraph` would
+  otherwise drop the inherited one.
+- **Services:** Luke wants them from the GBP, but the Places API (New) does
+  not return a profile's services (only the Business Profile API does, with
+  owner access). So a record's optional `services` (from a `services` column
+  in the lead CSV, `;`/`|`-separated) wins, and the trade list is the default.
+
 ### Stageshow demos
 
 `src/components/stageshow/kit/` is the stageshow skill's kit, vendored

@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Local working files (video renders, VO samples), not site assets
 /Claude outputs/
+
+# lead list (phone numbers); the site only needs data/mockups/
+/data/leads.csv
