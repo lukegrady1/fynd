@@ -520,3 +520,69 @@ export const recordAuditLead = async (lead: {
 
 /** On every audit lead; the notify workflow in GHL triggers on it. */
 export const AUDIT_LEAD_TAG = "gbp-audit-lead";
+
+/**
+ * A lead from /growth's two-question card: first name, mobile, business
+ * (optional) and the revenue band they picked. Same shape as the audit
+ * lead: upsert on the phone, tag added as its own call (an upsert's
+ * `tags` replaces the contact's), the answers as a note. The tag is what
+ * a GHL notify workflow should trigger on.
+ */
+export const recordGrowthLead = async (lead: {
+  firstName: string;
+  phone: string;
+  businessName: string | null;
+  revenue: string;
+}): Promise<WriteResult> => {
+  const config = ghlConfig();
+  if (!config) {
+    return { status: "unconfigured", missing: "GHL_PIT / GHL_LOCATION_ID" };
+  }
+
+  try {
+    const result = await request(config, "/contacts/upsert", {
+      method: "POST",
+      body: {
+        locationId: config.locationId,
+        phone: lead.phone,
+        firstName: lead.firstName,
+        ...(lead.businessName ? { companyName: lead.businessName } : {}),
+        source: "Growth page",
+      },
+    });
+
+    const contactId: string | undefined = result?.contact?.id;
+    if (!contactId) throw new Error("upsert returned no contact id");
+
+    await request(config, `/contacts/${contactId}/tags`, {
+      method: "POST",
+      body: { tags: [GROWTH_LEAD_TAG] },
+    });
+
+    try {
+      await request(config, `/contacts/${contactId}/notes`, {
+        method: "POST",
+        body: {
+          body: [
+            "Growth page lead (fynnd.co/growth)",
+            "",
+            `Monthly revenue: ${lead.revenue}`,
+            `Business: ${lead.businessName ?? "(not given)"}`,
+          ].join("\n"),
+        },
+      });
+    } catch (error) {
+      console.error("[growth] note not added:", error instanceof Error ? error.message : error);
+    }
+
+    return { status: "ok", contactId, opportunityId: null };
+  } catch (error) {
+    return {
+      status: "failed",
+      reason: error instanceof Error ? error.message : "unknown error",
+    };
+  }
+};
+
+/** On every /growth lead. */
+export const GROWTH_LEAD_TAG = "growth-lead";

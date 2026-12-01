@@ -1089,6 +1089,12 @@ export const meta = {
     description:
       "Every customer you finish with is asked for a Google review by text, followed up, routed to you if unhappy, and answered in your voice. Free for 7 days, then $97 a month.",
   },
+  growth: {
+    /** The layout appends " | Fynd". */
+    title: "Get found in every town you serve",
+    description:
+      "Your Google Business Profile run for you, reviews on autopilot, AI search, and your website built free. $297 a month. No contract.",
+  },
   manage: {
     /** The layout appends " | Fynd". */
     title: "Google Business Profile management for local businesses",
@@ -3369,4 +3375,164 @@ export const manage = {
   },
 
   stickyCta: "Start now",
+} as const;
+
+/**
+ * /growth — the call-booking funnel (Luke, Nov 23, 2026: "a site like
+ * alveradigital.com/growth, but one that resembles our offer and
+ * branding", same structure). Section for section, in that page's order:
+ * hero with the video -> the two-question card that ends in the booking
+ * calendar -> client proof (real quotes only) -> four owner questions ->
+ * what's included -> the one-line total. Sticky pill back to the card.
+ *
+ * The offer is the growth plan: full management at $297/mo, and the
+ * website (the $249 build everywhere else) built FREE (Luke, Nov 23,
+ * 2026: "if they sign up for the $297 growth plan, we do their website
+ * for free"). Only this page makes that offer; /manage still says $249.
+ * Every line in `included` is a deliverable `manage.features` or the
+ * manage FAQ already lists; don't add one the platform doesn't do.
+ * Hosting: the manage FAQ says it's in the plan once the site is built.
+ */
+export const growth = {
+  hero: {
+    line1: "Get found in every town you serve.",
+    line2: "We do the work. You answer the phone.",
+    sub: "Your Google profile run for you, reviews on autopilot, AI search, and a complete multi-page website built free. All for $297 a month. No contract, cancel anytime.",
+    /** The video's mute button. */
+    unmute: "Tap to unmute",
+    mute: "Mute",
+    /**
+     * The VSL's frame if there's no video (Luke, Nov 23, 2026: "add in a
+     * placeholder where the VSL will go"); since Dec 1, 2026 only when
+     * NEXT_PUBLIC_GROWTH_VIDEO_SRC is set empty. Not a button: nothing
+     * plays, so nothing invites a click.
+     */
+    placeholder: "Video coming soon",
+  },
+
+  quiz: {
+    cta: "I'm ready for more customers",
+    ctaNote: "2 quick questions · about 20 seconds",
+    step: (n: number) => `Step ${n} of 2`,
+    back: "Back",
+    revenue: {
+      question: "How much revenue does your business bring in every month?",
+      legend: "Monthly revenue",
+      suffix: "/month",
+      options: ["Under $5K", "$5–10K", "$10–25K", "$25–50K", "$50K+"],
+    },
+    details: {
+      heading: "Last step. Where should we reach you?",
+      firstName: "First name",
+      firstNamePlaceholder: "Jamie",
+      phone: "Mobile",
+      phonePlaceholder: "(555) 123-4567",
+      business: "Business name",
+      businessPlaceholder: "Main Street Plumbing",
+      submit: "Book my free call",
+      submitting: "One moment…",
+      consent:
+        "By tapping 'Book my free call' you agree to calls and texts from Fynd about your request. Msg & data rates may apply. Reply STOP to opt out.",
+      errors: {
+        firstName: "Add your first name.",
+        phone: "Add a mobile number we can text.",
+        business: "Add your business name.",
+      },
+    },
+  },
+
+  proof: {
+    /** Under the quotes, or alone when there are none yet. */
+    priceLine: "Your website is built free. Everything is $297 a month.",
+  },
+
+  faq: {
+    lead: "Questions owners",
+    accent: "ask",
+    items: [
+      {
+        q: "Been burned by an agency?",
+        a: "No contract and cancel anytime. Your Google profile stays on your Google account, and you can remove our access in two clicks. Reply to any message from us and a person answers.",
+      },
+      {
+        q: "How much work is it for me?",
+        a: "About 20 minutes, once, to connect your profile and tell us about your business. After that, a few new photos now and then and a heads-up when hours or services change. Posts, review replies, AI search and reporting run on their own.",
+      },
+      {
+        q: "Will it actually get me found?",
+        a: "Google ranks local businesses on relevance, distance and prominence. We work on the two you can change every week: a complete profile, fresh posts and photos, steady new reviews with replies, and a website that matches. Your monthly heatmap shows where you rank across your whole area.",
+      },
+      {
+        q: "Will you post anything without my OK?",
+        a: "Only if you want. Choose full autopilot, or approve every post and reply before it goes out. You can switch at any time.",
+      },
+    ],
+  },
+
+  included: {
+    lead: "What's",
+    accent: "included",
+    groups: [
+      {
+        title: "Website",
+        items: [
+          "A complete multi-page website, built free while you set up",
+          "Fast, mobile-first and SEO-ready on every page",
+          "Live on your own domain in one click",
+          "Hosting included in your plan",
+          "Your newest reviews, photos and Google posts shown on the site",
+          "Schema markup and an FAQ section that help AI assistants recommend you",
+        ],
+      },
+      {
+        title: "Google Business Profile",
+        items: [
+          "A full optimization first: description, services, attributes, links",
+          "Fresh posts every week",
+          "Photos geotagged and added on a steady schedule",
+          "Offers posted when you have something to promote",
+          "Alerts if anything on your profile changes",
+        ],
+      },
+      {
+        title: "Reviews",
+        items: [
+          "A review link texted to your customers",
+          "Friendly follow-up for anyone who didn't leave one",
+          "Every review answered in your voice",
+          "Bad reviews flagged to you right away",
+          "Five-star reviews turned into social posts",
+        ],
+      },
+      {
+        title: "AI search & rankings",
+        items: [
+          "Up to 10 searches tracked",
+          "Monthly Google Maps heatmaps, before and after",
+          "AI rank reports for ChatGPT, Gemini, Perplexity, Claude, Grok and Llama",
+          "Your top competitors and how fast they're moving",
+        ],
+      },
+      {
+        title: "Social & video",
+        items: [
+          "Posts to Facebook, Instagram and LinkedIn",
+          "Short videos made from your photos",
+          "Published to YouTube, TikTok and your Google profile",
+        ],
+      },
+      {
+        title: "Reporting & support",
+        items: [
+          "A monthly report in your inbox",
+          "A weekly note on what got done",
+          "A real person who answers when you reply",
+        ],
+      },
+    ],
+    total:
+      "Website + Google profile + reviews + AI search + social. All for $297 a month, website free.",
+  },
+
+  stickyCta: "I'm ready for more customers",
 } as const;

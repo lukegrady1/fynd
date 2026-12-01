@@ -81,7 +81,7 @@ The public pages link to each other now; the funnel links do not.
   `ManagePricing` on the `website-reviews` plan, FAQ, closer. Copy is
   `bundle.page`. No offer clock, no strikethrough.
 - **Never linked from anywhere:** `/watch` (its logo is not a link and its
-  footer has no services column), `/start`, `/call`. Keep it that way; the
+  footer has no services column), `/start`, `/call`, `/growth`. Keep it that way; the
   grep for `href="/watch`, `/start`, `/call` outside their own routes
   should come back empty.
 
@@ -363,6 +363,27 @@ session id once (so the webhook's `checkout_completed` fires once) and
 returns. Subscription mode is right here because "7 days free" is
 true; it stays wrong for the paid-first-period plans. Never route
 `review-trial` into `createCheckoutSession`.
+
+### Call funnel — /growth (Nov 23, 2026)
+
+alveradigital.com/growth's structure in Fynd's offer: the growth plan,
+full management $297/mo with the website built **free** (Luke, Nov 23,
+2026; only this page offers that, /manage still says $249). noindex, unlinked. Copy is
+`growth` in `copy.ts`; components in `src/components/sections/growth/`.
+The two-question card posts to `/api/growth/lead` (GHL upsert on the
+phone, tag `growth-lead` as a separate call, revenue band as a note), then
+goes to `/demo` with the calendar prefilled; a GHL failure still forwards.
+Business name is required (Luke, Dec 1, 2026; the
+API route rejects a blank one too). GHL workflow "Growth lead: notify Luke
+& Keegan" (published Dec 1, 2026; Contact tag added = `growth-lead` → two
+internal app notifications, Luke and Keegan, opening the contact) does the
+push. The `/demo` calendar ("Demo Call") still uses GHL's default form,
+which has no business-name field. The hero video is
+`public/Fynd-VSL.mp4` (Luke, Dec 1, 2026; 2:42, 1080p, 37 MB, moov at the
+front so it streams), poster `public/Fynd-VSL-poster.webp`;
+`NEXT_PUBLIC_GROWTH_VIDEO_SRC` / `_POSTER` override them, and an empty SRC
+shows the same-size "Video coming soon" placeholder. Proof shows real
+quotes only.
 
 ### Trade website mockups — /mockup/<slug> (Dec 1, 2026)
 

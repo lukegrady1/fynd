@@ -23,6 +23,9 @@ export type AnalyticsEvent =
   | "checkout_completed"
   | "calendar_loaded"
   | "booking_completed"
+  /** /growth: the two-question card opened, then its details sent. */
+  | "quiz_started"
+  | "lead_submitted"
   | "scroll_depth_50"
   | "scroll_depth_90";
 
@@ -38,7 +41,8 @@ export type PageId =
   | "confirmed"
   | "optimize"
   | "manage"
-  | "manage-welcome";
+  | "manage-welcome"
+  | "growth";
 
 type Props = Record<string, string | number | boolean | undefined>;
 
