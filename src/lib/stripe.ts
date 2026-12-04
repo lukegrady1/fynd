@@ -109,9 +109,21 @@ const TRIAL_PRICE_ID =
  * System (the $97 includes hosting with this fee waived; /website says so).
  * Not sold at checkout yet: move the customer's subscription onto this
  * price in the Dashboard.
+ *
+ * Despite the name, this price is $97/month (nickname "Hosting
+ * $97/month"). Two hand-made subscriptions sit on it and stay there (Luke,
+ * Dec 4, 2026). website-hosting (/offer/website) is retired, not deleted;
+ * the $47 website is WEBSITE_47_PRICE_ID below.
  */
 export const HOSTING_PRICE_ID =
   process.env.STRIPE_PRICE_HOSTING_47 ?? "price_1UczME3sJGpur4VmhHoaV6rm";
+
+/**
+ * "Fynd Website", $47/month (prod_VkUvYwdmOLrzpg, live; created Dec 4,
+ * 2026): the website with no build fee, sold by website-monthly.
+ */
+const WEBSITE_47_PRICE_ID =
+  process.env.STRIPE_PRICE_WEBSITE_47 ?? "price_1Uizw13sJGpur4Vmc2ekCvVe";
 
 const PLANS: Record<
   Plan,
@@ -182,6 +194,24 @@ const PLANS: Record<
     cancelPath: "/website",
     successPath: "/onboarding",
     source: "website-hosting",
+  },
+  /**
+   * The website for $47 a month, no build fee (Luke, Dec 4, 2026: "just $47
+   * a month. No upfront costs"). Same-day billing on its own $47 price:
+   * $47 today, then on this day each month. Gets the website onboarding
+   * steps and the `fynd-website-paid` tag, like website-hosting.
+   */
+  "website-monthly": {
+    name: "Fynd Website",
+    billing: "same-day",
+    firstCents: 4700,
+    recurringCents: 4700,
+    describe: (anchorLabel, recurringLabel) =>
+      `Your first month, today through ${anchorLabel}. Continues as a ${recurringLabel}/month subscription on ${anchorLabel}.`,
+    priceId: WEBSITE_47_PRICE_ID,
+    cancelPath: "/website",
+    successPath: "/onboarding",
+    source: "website-monthly",
   },
   /**
    * Full profile management, $297/month on its own recurring price.

@@ -12,9 +12,14 @@
  * Nov 17, 2026): $249 today for the build, then $47/month hosting from the
  * anchor. Sold at /offer/website.
  */
-export type Plan = "review-system" | "website-reviews" | "gbp-management" | "website-hosting";
+/**
+ * "website-monthly" is the website for $47 a month and nothing else (Luke,
+ * Dec 4, 2026): no build fee, $47 today and on that day each month. Sold
+ * at /offer/website-monthly.
+ */
+export type Plan = "review-system" | "website-reviews" | "gbp-management" | "website-hosting" | "website-monthly";
 
-export const PLAN_LIST = ["review-system", "website-reviews", "gbp-management", "website-hosting"] as const satisfies readonly Plan[];
+export const PLAN_LIST = ["review-system", "website-reviews", "gbp-management", "website-hosting", "website-monthly"] as const satisfies readonly Plan[];
 
 /**
  * One-off products: a single charge, no subscription behind it. Kept apart

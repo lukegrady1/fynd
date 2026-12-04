@@ -2051,6 +2051,10 @@ export const offerLinks = {
     title: "Fynd Website + Hosting",
     description: `A complete website built for you. $${offer.bundle.price} today, then $${offer.hosting.price} a month for hosting, starting at least a month later.`,
   },
+  "website-monthly": {
+    title: "Fynd Website",
+    description: `A complete website built and hosted for you. $${offer.hosting.price} a month, nothing upfront, cancel any time.`,
+  },
   optimize: {
     title: "Fynd Profile Optimization",
     description: `Your Google Business Profile optimized by a person, every section filled in. $${offer.gbp.price} once, nothing recurring.`,

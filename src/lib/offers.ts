@@ -59,6 +59,11 @@ export const OFFERS = {
    */
   website: { plan: "website-hosting", billing: "now" },
   /**
+   * The website for $47 a month, nothing upfront (Luke, Dec 4, 2026): $47
+   * today, then on that day each month. No build fee, no anchor.
+   */
+  "website-monthly": { plan: "website-monthly", billing: "now" },
+  /**
    * The /website page's own deal (Luke, Nov 17, 2026): $249 today for the
    * build, then $97/month for the Review System with hosting included,
    * starting on the next 1st or 15th at least a month out. The same

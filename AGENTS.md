@@ -241,6 +241,13 @@ a fresh session and 303s to Stripe. The offers are a table in
 in `offerLinks` in `copy.ts`.
 
 - `billing: "now"` reuses `createCheckoutSession` unchanged.
+- `fynnd.co/offer/website-monthly` (Luke, Dec 4, 2026): the website for
+  $47 a month, nothing upfront. Plan `website-monthly`, same-day billing
+  ($47 today, then on that day monthly) on its own price "Fynd Website"
+  (`price_1Uizw13sJGpur4Vmc2ekCvVe`, created Dec 4); website onboarding
+  steps and tag. `HOSTING_PRICE_ID` is really $97/month despite its name;
+  two hand-made client subscriptions stay on it (Luke, Dec 4, 2026), and
+  `/offer/website` ($249 then that price) is no longer used. Don't send it.
 - `billing: "deferred"` is a **setup-mode** session: no charge, card saved.
   `ensureSubscription` then creates the subscription with a trial to the
   start date and adds the one-time charge as an invoice item **on that
