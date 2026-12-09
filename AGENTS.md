@@ -454,6 +454,21 @@ keeps slugs stable by `place_id`.
   owner access). So a record's optional `services` (from a `services` column
   in the lead CSV, `;`/`|`-separated) wins, and the trade list is the default.
 
+### Client rating pages — /rate/<slug> (Dec 9, 2026)
+
+The review link a client sends their customers (Luke's take on
+giveratings.com). One table, `ratingPages` in `src/content/rating-pages.ts`;
+a new client is one entry (business name, Google Place ID or review URL,
+the owner's email(s), optional logo in `/public/rate/` and accent color).
+5 stars → their Google review form. 1–4 → a private form whose answer
+`src/lib/rating-feedback.ts` emails to the owner through GHL (upserting
+the owner as a contact, no tags, and adding the feedback as a note); the
+reviewer is never made a contact. **The feedback form keeps a "Leave a
+Google review instead" link**: without it this is review gating, which
+Google's policy forbids and Fynd's FAQ promises clients we don't do.
+noindex (metadata + `X-Robots-Tag`), never linked. The `example` entry
+renders in `next dev` only.
+
 ### Stageshow demos
 
 `src/components/stageshow/kit/` is the stageshow skill's kit, vendored
