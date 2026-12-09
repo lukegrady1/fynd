@@ -101,7 +101,7 @@ const domain: OnboardingStep = {
   links: [godaddy],
 };
 
-const domainAccess: OnboardingStep = {
+export const domainAccess: OnboardingStep = {
   id: "domain-access",
   title: "Give us access to your domain",
   body: [],
@@ -279,6 +279,28 @@ export const onboardingPage = {
  * service-area-only (Luke: a service area doesn't help Google show the
  * profile). `**text**` renders bold (button and field names, as in the PDF).
  */
+/**
+ * /onboarding/domain-access — the domain-access steps on a page of their
+ * own, for Luke to send to a client (or whoever looks after their domain).
+ * The registrar steps themselves are `domainAccess.options`, shared with
+ * the onboarding step, so the two can't drift.
+ */
+export const domainAccessPage = {
+  title: "Give us access to your domain",
+  intro: `So we can connect your new website to your domain, invite ${domainAccessEmail} to the account where you bought it. Find where your domain is registered below and follow the steps. It takes a couple of minutes, and we never see your password or your card.`,
+  jump: "Where is your domain?",
+  /** Replaces the onboarding step's "Somewhere else" text: this page's readers may never have had a welcome email. */
+  elsewhere: {
+    label: "Somewhere else",
+    text: `Email ${domainAccessEmail} with the website where you bought your domain, plus your username and password, and we'll take it from there.`,
+  },
+  unsure: {
+    heading: "Not sure where your domain is?",
+    body: "Search your email for the receipt from when you bought it, or for a renewal notice; it will name the company. Still stuck? Email us your domain name and we'll look it up.",
+  },
+  after: "Once the invite is sent, you're done. We'll accept it, connect the domain, and let you know when it's set.",
+};
+
 export const createProfilePage = {
   title: "Create your Google Business Profile",
   intro:
