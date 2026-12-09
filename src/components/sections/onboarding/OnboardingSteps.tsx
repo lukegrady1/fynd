@@ -2,7 +2,7 @@
 
 import { useId, useSyncExternalStore } from "react";
 import Script from "next/script";
-import { ArrowRight, Check, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ExternalLink } from "lucide-react";
 
 import { onboardingPage, type OnboardingStep, type ServiceOnboarding } from "@/content/onboarding-steps";
 import { GHL_EMBED_HOST, GHL_EMBED_SCRIPT } from "@/lib/ghl-embed";
@@ -177,12 +177,37 @@ function StepCard({
 
           {step.options && (
             <dl className="mt-3 space-y-3">
-              {step.options.map((o) => (
-                <div key={o.label} className="rounded-md bg-fynd-gray p-4">
-                  <dt className="text-body font-semibold text-ink">{withLinks(o.label, step.links)}</dt>
-                  <dd className="mt-1 text-body text-ink-soft">{withLinks(o.text, step.links)}</dd>
-                </div>
-              ))}
+              {step.options.map((o) =>
+                o.steps ? (
+                  // Native <details>: one registrar's steps open at a time
+                  // is enough on a phone, and it works without JS.
+                  <details key={o.label} open={o.open} className="group rounded-md bg-fynd-gray p-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-body font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                      {/* Plain text: a link here would steal the tap that opens the panel. */}
+                      <dt>{o.label}</dt>
+                      <ChevronDown
+                        className="h-5 w-5 shrink-0 text-ink-soft transition-transform group-open:rotate-180"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <dd className="mt-2">
+                      {o.text && <p className="text-body text-ink-soft">{withLinks(o.text, step.links)}</p>}
+                      <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-body text-ink-soft marker:font-semibold marker:text-ink">
+                        {o.steps.map((s, i) => (
+                          <li key={i} className="pl-1">{withLinks(s, step.links)}</li>
+                        ))}
+                      </ol>
+                      {o.note && <p className="mt-3 text-small text-ink-soft">{withLinks(o.note, step.links)}</p>}
+                    </dd>
+                  </details>
+                ) : (
+                  <div key={o.label} className="rounded-md bg-fynd-gray p-4">
+                    <dt className="text-body font-semibold text-ink">{withLinks(o.label, step.links)}</dt>
+                    <dd className="mt-1 text-body text-ink-soft">{withLinks(o.text, step.links)}</dd>
+                  </div>
+                ),
+              )}
             </dl>
           )}
 

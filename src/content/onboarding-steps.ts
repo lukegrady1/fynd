@@ -35,7 +35,16 @@ export type OnboardingStep = {
   title: string;
   body: string[];
   /** Labelled alternatives, e.g. "On GoDaddy" / "Somewhere else". */
-  options?: { label: string; text: string }[];
+  options?: {
+    label: string;
+    text: string;
+    /** Numbered steps; turns the option into a collapsible panel. */
+    steps?: string[];
+    /** Small print under the steps. */
+    note?: string;
+    /** Start the panel open. */
+    open?: boolean;
+  }[];
   action?: StepAction;
   /** Small print under the step: the most common way it stalls, and the way out. */
   help?: string;
@@ -98,12 +107,58 @@ const domainAccess: OnboardingStep = {
   body: [],
   options: [
     {
+      // Walked through in Luke's own GoDaddy account, Dec 9, 2026. "Products
+      // & Domains" is enough to point the domain at the site and doesn't
+      // let us spend on their card (the Purchase level would).
       label: "On GoDaddy",
-      text: `Go to Account Settings → Delegate Access, invite ${domainAccessEmail}, and choose “Products, Domains & Purchase” access.`,
+      text: "About 2 minutes:",
+      open: true,
+      steps: [
+        "Sign in at godaddy.com, click your name in the top right, then Account Settings.",
+        "In the menu on the left, click Delegate Access.",
+        "Under “People who can access my account,” click Invite to Access.",
+        `Name: Luke Grady. Email: ${domainAccessEmail}.`,
+        "For access level, choose Products & Domains (not Purchase: we never need your card).",
+        "Click Invite. That's it; we accept on our end.",
+      ],
+      note: "GoDaddy invites expire after about 3 days, so send it when you're ready for us to start.",
+    },
+    // The three below are from each registrar's own help docs (Dec 9,
+    // 2026), not walked through: we have no customer account there.
+    {
+      label: "On Namecheap",
+      text: "",
+      steps: [
+        "Sign in at namecheap.com and click Domain List in the menu on the left.",
+        "Click Manage next to your domain.",
+        "Open the Sharing & Transfer tab and find Share Access.",
+        `In the New Manager box, type ${domainAccessEmail} and click Add.`,
+        "Tick the boxes for what we can edit (all of them is simplest), then confirm with your Namecheap password.",
+      ],
+      note: "Have more than one domain? Namecheap shares them one at a time.",
     },
     {
-      label: "On Namecheap, Cloudflare or Squarespace",
-      text: `Invite ${domainAccessEmail}. Namecheap calls it “Share Access,” Cloudflare lets you add a member, and Squarespace lets you add a domain user.`,
+      label: "On Cloudflare",
+      text: "",
+      steps: [
+        "Sign in at dash.cloudflare.com and open Manage Account → Members.",
+        "Click Invite members.",
+        `Under Add email addresses, enter ${domainAccessEmail}.`,
+        "Under Add permission policies, keep the whole account (or pick just your domain) and choose the DNS role, then click Create policy.",
+        "Click Invite members.",
+      ],
+      note: "The DNS role is all we need. Don't choose Super Administrator: that includes your billing.",
+    },
+    {
+      label: "On Squarespace",
+      text: "",
+      steps: [
+        "Sign in to Squarespace and open your domains dashboard.",
+        "Click your domain, then Permissions.",
+        "Click Invite domain manager.",
+        `Name: Luke Grady. Email: ${domainAccessEmail}. Send the invite.`,
+      ],
+      note: "If your domain came with a Squarespace website, it's under that site instead: Settings → Permissions & Ownership → Invite Contributor, with the Administrator permission.",
     },
     {
       label: "Somewhere else",
@@ -113,6 +168,7 @@ const domainAccess: OnboardingStep = {
   links: [godaddy],
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- hidden for now, see websiteSteps
 const siteContent: OnboardingStep = {
   id: "site-content",
   title: "Send us what goes on the site",
@@ -124,7 +180,8 @@ const siteContent: OnboardingStep = {
 /* ---------------- Per service ---------------- */
 
 const reviewSteps: StepGroup = { steps: [gbpAccess, customerList] };
-const websiteSteps: StepGroup = { steps: [domain, domainAccess, siteContent] };
+// siteContent hidden for now (Luke, Dec 9, 2026); add it back to both lists to restore.
+const websiteSteps: StepGroup = { steps: [domain, domainAccess /* , siteContent */] };
 
 const reviewNext =
   "Once your profile is connected, the first review requests go out to your past customers within 24 hours of us getting your list.";
@@ -152,7 +209,7 @@ export const onboardingSteps: Record<OnboardingService, ServiceOnboarding> = {
     intro: "Thanks for signing up. Reviews first, since they start long before the site goes up, then what we need to build it.",
     groups: [
       { title: "Reviews", steps: [gbpAccess, customerList] },
-      { title: "Website", steps: [domain, domainAccess, siteContent] },
+      { title: "Website", steps: [domain, domainAccess /* , siteContent */] },
     ],
     next: [
       reviewNext,
@@ -181,7 +238,7 @@ export const onboardingSteps: Record<OnboardingService, ServiceOnboarding> = {
 
   website: {
     heading: "Set up your website",
-    intro: "Thanks for your order. Three steps and we can start building.",
+    intro: "Thanks for your order. Two steps and we can start building.",
     groups: [websiteSteps],
     next: [
       "Once we have your domain and your content, we build a first draft and send it to you to look at.",
