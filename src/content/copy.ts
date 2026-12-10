@@ -2068,6 +2068,11 @@ export const offerLinks = {
     description:
       "Your Google Business Profile run for you: posts, photos, reviews, website and AI search, every week. $297 a month, cancel any time.",
   },
+  "manage-349": {
+    title: "Fynd Profile Management",
+    description:
+      "Your Google Business Profile run for you: posts, photos, reviews, website and AI search, every week. $349 a month, cancel any time.",
+  },
   "website-reviews": {
     title: "Fynd Website + Reviews",
     description: `A website built for you plus the Review System. $${offer.bundle.price} today, then $${offer.price} a month with hosting included, starting at least a month later.`,

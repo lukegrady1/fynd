@@ -77,7 +77,7 @@ export const serviceFromMetadata = (
   if (m.billing === "one-time" && m.product && m.product in ONE_TIME_SERVICE) {
     return ONE_TIME_SERVICE[m.product as OneTimeProduct];
   }
-  if (m.plan === "gbp-management") return "manage";
+  if (m.plan === "gbp-management" || m.plan === "gbp-management-349") return "manage";
   if (m.plan === "website-reviews") return "website-reviews";
   // The website with hosting after it: the website steps and email.
   if (m.plan === "website-hosting" || m.plan === "website-monthly") return "website";

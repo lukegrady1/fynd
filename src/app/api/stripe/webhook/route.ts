@@ -124,7 +124,7 @@ export const POST = async (request: Request) => {
         event: "checkout_completed",
         ghl_contact_id: session.metadata?.ghl_contact_id ?? null,
         page:
-          plan === "gbp-management"
+          plan === "gbp-management" || plan === "gbp-management-349"
             ? "manage"
             : plan === "website-reviews"
               ? "website"

@@ -248,6 +248,12 @@ in `offerLinks` in `copy.ts`.
   steps and tag. `HOSTING_PRICE_ID` is really $97/month despite its name;
   two hand-made client subscriptions stay on it (Luke, Dec 4, 2026), and
   `/offer/website` ($249 then that price) is no longer used. Don't send it.
+- `fynnd.co/offer/manage-349` (Luke, Dec 9, 2026): full management at
+  $349/month instead of $297, otherwise identical (same-day billing,
+  same product "Fynd Profile Management", manage onboarding and tag).
+  Plan `gbp-management-349` on its own price
+  `price_1Ukvg93sJGpur4Vmt0unpUpF`; the $297 price and its subscriptions
+  are untouched.
 - `billing: "deferred"` is a **setup-mode** session: no charge, card saved.
   `ensureSubscription` then creates the subscription with a trial to the
   start date and adds the one-time charge as an invoice item **on that

@@ -89,6 +89,12 @@ const REVIEW_PRICE_ID =
 const MANAGE_PRICE_ID =
   process.env.STRIPE_PRICE_MANAGE_297 ?? "price_1UXSGn3sJGpur4VmLI0FgTYY";
 /**
+ * The same product at $349/month (live; created Dec 9, 2026, labelled
+ * "Management $349/month (offer link)"), for /offer/manage-349.
+ */
+const MANAGE_349_PRICE_ID =
+  process.env.STRIPE_PRICE_MANAGE_349 ?? "price_1Ukvg93sJGpur4Vmt0unpUpF";
+/**
  * "Fynd Review System", $97/month (prod_VYxk6Dd18aIZZH, live): the same
  * $97 as REVIEW_PRICE_ID on its own product, for the free trial only. A
  * subscription-mode Checkout prints the product's description in its order
@@ -232,6 +238,19 @@ const PLANS: Record<
     cancelPath: "/manage",
     successPath: "/onboarding",
     source: "manage-page",
+  },
+  /** gbp-management at $349 instead of $297 (Luke, Dec 9, 2026); nothing else differs. */
+  "gbp-management-349": {
+    name: "Fynd Profile Management",
+    billing: "same-day",
+    firstCents: 34900,
+    recurringCents: 34900,
+    describe: (anchorLabel, recurringLabel) =>
+      `Your first month, today through ${anchorLabel}. Continues as a ${recurringLabel}/month subscription on ${anchorLabel}.`,
+    priceId: MANAGE_349_PRICE_ID,
+    cancelPath: "/manage",
+    successPath: "/onboarding",
+    source: "manage-349",
   },
 };
 

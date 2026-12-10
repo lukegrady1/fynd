@@ -80,6 +80,8 @@ export const OFFERS = {
   reviews: { plan: "review-system", billing: "trial", days: 7 },
   /** Profile management: $297 today, then $297/month. */
   manage: { plan: "gbp-management", billing: "now" },
+  /** The same management at $349/month (Luke, Dec 9, 2026). */
+  "manage-349": { plan: "gbp-management-349", billing: "now" },
   /**
    * The Review System on a 7-day free trial: nothing today, then $97 a
    * month from day 8, on that day each month. What /watch sells; its own

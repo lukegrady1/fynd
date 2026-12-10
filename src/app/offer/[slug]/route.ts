@@ -65,7 +65,7 @@ const fallbackPath = (offer: Offer) =>
       ? "/watch"
       : offer.plan === "website-reviews"
         ? "/website"
-        : offer.plan === "gbp-management"
+        : offer.plan === "gbp-management" || offer.plan === "gbp-management-349"
           ? "/manage"
           : "/";
 
@@ -77,7 +77,7 @@ const pageFor = (offer: Offer) =>
       ? "watch"
       : offer.plan === "website-reviews"
         ? "website"
-        : offer.plan === "gbp-management"
+        : offer.plan === "gbp-management" || offer.plan === "gbp-management-349"
           ? "manage"
           : "start";
 

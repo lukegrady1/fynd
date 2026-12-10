@@ -28,7 +28,7 @@ const pageFor = (plan: z.infer<typeof bodySchema>["plan"]) =>
     ? "website"
     : plan === "gbp-optimization"
       ? "optimize"
-      : plan === "gbp-management"
+      : plan === "gbp-management" || plan === "gbp-management-349"
         ? "manage"
         : plan === "review-trial"
           ? "watch"
